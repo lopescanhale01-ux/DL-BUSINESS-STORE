@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL Business Store - Comércio e Serviços</title>
+    <style>
+        /* PALETA DO INSTAGRAM + PROFISSIONAL */
+        :root {
+            --roxo-instagram: #833AB4;
+            --rosa-instagram: #E1306C;
+            --laranja-instagram: #F77737;
+            --amarelo-instagram: #FCAF45;
+            --azul-profissional: #1a237e;
+            --cinza-claro: #f8f9fa;
+            --branco: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--cinza-claro);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* CABEÇALHO COM GRADIENTE INSTAGRAM */
+        header {
+            background: linear-gradient(45deg, var(--roxo-instagram), var(--rosa-instagram), var(--laranja-instagram));
+            color: white;
+            padding: 1.8rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(131, 58, 180, 0.2);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .slogan {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+        }
+        
+        .location {
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        /* MENU HORIZONTAL PROFISSIONAL */
+        nav {
+            background-color: var(--branco);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            color: var(--azul-profissional);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 1.2rem 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-item:hover {
+            color: var(--roxo-instagram);
+        }
+        
+        .nav-item.active {
+            color: var(--roxo-instagram);
+            border-bottom: 3px solid var(--roxo-instagram);
+        }
+        
+        /* SEÇÃO HERO */
+        .hero {
+            background: linear-gradient(rgba(26, 35, 126, 0.9), rgba(131, 58, 180, 0.9)), 
+                        url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, var(--roxo-instagram), var(--rosa-instagram));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(131, 58, 180, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(131, 58, 180, 0.4);
+            background: linear-gradient(45deg, var(--rosa-instagram), var(--roxo-instagram));
+        }
+        
+        /* SEÇÕES DE CONTEÚDO */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            background: var(--branco);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            color: var(--azul-profissional);
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--roxo-instagram);
+            display: inline-block;
+            font-size: 2rem;
+        }
+        
+        h3 {
+            color: var(--roxo-instagram);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.3rem;
+        }
+        
+        /* PRODUTOS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.8rem;
+        }
+        
+        .product-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: transform 0.3s;
+            background: var(--branco);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(131, 58, 180, 0.1);
+            border-color: var(--roxo-instagram);
+        }
+        
+        .product-icon {
+            font-size: 2.8rem;
+            color: var(--roxo-instagram);
+            margin-bottom: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* SERVIÇOS */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        
+        .service-item {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-left: 4px solid var(--roxo-instagram);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* CONTACTO */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.8rem;
+        }
+        
+        .contact-method {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-radius: 10px;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+        
+        .contact-method:hover {
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .contact-icon {
+            font-size: 2.8rem;
+            color: var(--roxo-instagram);
+            margin-bottom: 1.2rem;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25D366;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+        
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(45deg, var(--roxo-instagram), var(--rosa-instagram));
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        /* RODAPÉ */
+        footer {
+            background-color: var(--azul-profissional);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .social-links {
+            margin: 1.5rem 0;
+        }
+        
+        .social-icon {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.8rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            color: var(--rosa-instagram);
+        }
+        
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .nav-item {
+                padding: 1rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">DL BUSINESS STORE</div>
+        <div class="slogan">Comércio & Prestação de Serviços</div>
+        <div class="location">Lubango/Benguela/Lobito - Angola</div>
+    </header>
+    
+    <!-- MENU HORIZONTAL -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="nav-item active">
+                <i class="fas fa-home"></i> Início
+            </a>
+            <a href="#products" class="nav-item">
+                <i class="fas fa-shopping-bag"></i> Produtos
+            </a>
+            <a href="#services" class="nav-item">
+                <i class="fas fa-tools"></i> Serviços
+            </a>
+            <a href="#about" class="nav-item">
+                <i class="fas fa-info-circle"></i> Sobre
+            </a>
+            <a href="#contact" class="nav-item">
+                <i class="fas fa-phone-alt"></i> Contacto
+            </a>
+        </div>
+    </nav>
+    
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h2>Qualidade e Confiança em Angola</h2>
+        <p>A DL Business Store oferece produtos selecionados e serviços especializados em tecnologia, moda e electrónica. Conectamos necessidades a soluções com excelência no mercado angolano.</p>
+        <a href="https://wa.me/244935373070?text=Olá!%20Gostaria%20de%20informações%20sobre%20DL%20Business%20Store." 
+           class="cta-button" target="_blank">
+           <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+        </a>
+    </section>
+    
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="container">
+        <!-- PRODUTOS -->
+        <section id="products">
+            <h2><i class="fas fa-gem"></i> Nossos Produtos</h2>
+            <p>Trabalhamos com produtos de qualidade para seu estilo e necessidades tecnológicas.</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Bijuterias em Prata</h3>
+                    <p>Anéis, brincos e colares com design moderno e qualidade premium.</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+                    <h3>Perfumes Importados</h3>
+                    <p>Fragrâncias exclusivas para homem e mulher, marcas reconhecidas.</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3>Tênis e Calçado</h3>
+                    <p>Estilo e conforto nas melhores marcas do mercado.</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Moda em Geral</h3>
+                    <p>Roupas casuais e formais para todos os estilos e ocasiões.</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Acessórios Mobile</h3>
+                    <p>Capas, películas, fones e carregadores de qualidade.</p>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Equipamentos Electrónicos</h3>
+                    <p>Produtos de tecnologia com garantia e assistência.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SERVIÇOS -->
+        <section id="services">
+            <h2><i class="fas fa-concierge-bell"></i> Nossos Serviços</h2>
+            <p>Utilizamos nossa formação técnica para oferecer serviços especializados.</p>
+            
+            <div class="services-list">
+                <div class="service-item">
+                    <h3><i class="fas fa-tools"></i> Reparação de Telemóveis e Electrónicos</h3>
+                    <p>Consertamos smartphones, tablets, computadores e outros dispositivos electrónicos.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-satellite-dish"></i> Instalação de Telecomunicações</h3>
+                    <p>Configuração de redes Wi-Fi, antenas, sistemas de comunicação.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-bolt"></i> Serviços de Electricidade</h3>
+                    <p>Instalações eléctricas residenciais e pequenos reparos.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-code"></i> Desenvolvimento Web Básico</h3>
+                    <p>Criação de sites simples e presença digital para pequenos negócios.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><i class="fas fa-truck"></i> Entregas Rápidas</h3>
+                    <p>Entrega no mesmo dia para produtos encomendados na nossa loja.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SOBRE -->
+        <section id="about">
+            <h2><i class="fas fa-store"></i> Sobre a DL Business Store</h2>
+            <p>A DL Business Store nasceu da visão de um estudante de Engenharia Informática que identificou a necessidade de unir qualidade, tecnologia e serviço personalizado.</p>
+            
+            <h3>Nossa Missão</h3>
+            <p>Fornecer produtos de qualidade e serviços técnicos especializados, criando valor para nossos clientes através da confiança e inovação.</p>
+            
+            <h3>Nossa Visão</h3>
+            <p>Tornar-nos referência em comércio e serviços técnicos na nossa região, expandindo gradualmente nossa oferta e alcance.</p>
+            
+            <h3>Porquê Escolher-nos?</h3>
+            <ul style="padding-left: 1.5rem; margin-top: 1rem;">
+                <li>Produtos selecionados com critério de qualidade</li>
+                <li>Serviços técnicos por profissional qualificado</li>
+                <li>Atendimento personalizado e flexível</li>
+                <li>Preços justos e competitivos</li>
+                <li>Entrega rápida e eficiente</li>
+            </ul>
+        </section>
+        
+        <!-- CONTACTO -->
+        <section id="contact">
+            <h2><i class="fas fa-address-book"></i> Contacte-nos</h2>
+            <p>Estamos disponíveis para atender suas necessidades. Entre em contacto:</p>
+            
+            <div class="contact-grid">
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>Resposta rápida e directa</p>
+                    <p><strong>+244 935 373 070</strong></p>
+                    <a href="https://wa.me/244935373070?text=Olá!%20Gostaria%20de%20informações%20sobre%20DL%20Business%20Store." 
+                       class="whatsapp-btn" target="_blank">
+                       <i class="fab fa-whatsapp"></i> Enviar Mensagem
+                    </a>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Siga-nos para novidades e promoções</p>
+                    <p><strong>@dl_store_business_</strong></p>
+                    <a href="https://www.instagram.com/dl_store_business_?igsh=Yzdjd2YydzlrYTM2" 
+                       class="instagram-btn" target="_blank">
+                       <i class="fab fa-instagram"></i> Seguir no Instagram
+                    </a>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p>Para assuntos comerciais</p>
+                    <p><strong>vendasdlstore01@gmail.com</strong></p>
+                    <a href="mailto:vendasdlstore01@gmail.com" class="whatsapp-btn" style="background: #EA4335;">
+                        <i class="fas fa-envelope"></i> Enviar Email
+                    </a>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Telefone</h3>
+                    <p>Disponível em horário comercial</p>
+                    <p><strong>+244 935 373 070</strong></p>
+                    <a href="tel:+244935373070" class="whatsapp-btn" style="background: #4285F4;">
+                        <i class="fas fa-phone"></i> Ligar Agora
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="logo" style="font-size: 2rem; margin-bottom: 1rem;">DL BUSINESS STORE</div>
+        <p>Comércio & Prestação de Serviços | Angola</p>
+        
+        <div class="social-links">
+            <a href="https://www.instagram.com/dl_store_business_?igsh=Yzdjd2YydzlrYTM2" class="social-icon" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/244935373070" class="social-icon" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:vendasdlstore01@gmail.com" class="social-icon">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="tel:+244935373070" class="social-icon">
+                <i class="fas fa-phone"></i>
+            </a>
+        </div>
+        
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.9;">
+            &copy; <span id="currentYear"></span> DL Business Store. Todos os direitos reservados.
+        </p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">
+            Desenvolvido com paixão por um estudante de Engenharia Informática
+        </p>
+    </footer>
+    
+    <!-- SCRIPT -->
+    <script>
+        // Atualizar ano
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Ativar menu
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Menu ativo conforme scroll
+        window.addEventListener('scroll', function() {
+            let sections = document.querySelectorAll('section');
+            let navItems = document.querySelectorAll('.nav-item');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if(item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        console.log("DL Business Store Angola - Site carregado!");
+    </script>
+</body>
+</html>
